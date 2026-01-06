@@ -40,6 +40,8 @@ dependencies {
 
     implementation 'org.apache.pdfbox:pdfbox:2.0.30'
 
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    runtimeOnly 'org.postgresql:postgresql'
 }
 
 dependencyManagement {
