@@ -28,12 +28,8 @@ public class WikiIngestionService {
     }
 
     private IngestedDocument ingestSingleFile(File file) throws IOException {
-        log.info("Ingesting wiki file: {}", file.getName());
-
         String content = Files.readString(file.toPath());
 
-        log.info("----- Wiki Content ({}) -----", file.getName());
-        log.info(content);
         return new IngestedDocument(
                 "WIKI",
                 content,
