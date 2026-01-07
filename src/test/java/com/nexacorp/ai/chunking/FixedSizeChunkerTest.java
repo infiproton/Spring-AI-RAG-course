@@ -27,8 +27,17 @@ public class FixedSizeChunkerTest {
 
         IngestedDocument document = documents.get(0);
 
+        log.info("========== NO OVERLAP ==========");
         List<Chunk> chunks = chunker.chunk(document, 500);
+        printChunks(document, chunks);
 
+        log.info("========== WITH OVERLAP (100 chars) ==========");
+        List<Chunk> overlapChunks = chunker.chunk(document, 500, 100);
+        printChunks(document, overlapChunks);
+
+    }
+
+    private static void printChunks(IngestedDocument document, List<Chunk> chunks) {
         log.info("Source: {}", document.getSource());
         log.info("Original length: {}", document.getContent().length());
         log.info("Total chunks: {}", chunks.size());
