@@ -95,7 +95,7 @@ public class DatabaseIngestionService {
                             "id", row.get("id"),
                             "category", row.get("category"),
                             "effectiveFrom", row.get("effective_from"),
-                            "effectiveTo", row.get("effectiveTo") != null ? row.get("effectiveTo") : "",
+                            "effectiveTo", row.get("effective_to") != null ? row.get("effective_to") : "",
                             "sourceType", row.get("source_type")
                     )
             ));
