@@ -1,5 +1,6 @@
 package com.nexacorp.ai.retrieval;
 
+import com.nexacorp.ai.chunking.model.Chunk;
 import com.nexacorp.ai.retrieval.model.RetrievalResult;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -18,6 +19,11 @@ public class RetrievalServiceTest {
     void retrieve_test() {
         RetrievalResult result = retrievalService.retrieve("What is the leave carry forward policy?");
 
-        log.info("Retrieval result {}" , result);
+        log.info("Retrieval result - chunks found: {}" , result.getChunks().size());
+        for(Chunk chunk : result.getChunks()) {
+            log.info("Metadata    : {}", chunk.getMetadata());
+            log.info("Content     : {}", chunk.getContent());
+        }
+
     }
 }
