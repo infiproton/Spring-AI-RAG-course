@@ -3,6 +3,8 @@ package com.nexacorp.ai.service;
 import com.nexacorp.ai.chunking.model.Chunk;
 import com.nexacorp.ai.dto.ChatRequest;
 import com.nexacorp.ai.dto.ChatResponse;
+import com.nexacorp.ai.prompt.PromptOrchestrator;
+import com.nexacorp.ai.prompt.model.ChatPrompt;
 import com.nexacorp.ai.retrieval.RetrievalService;
 import com.nexacorp.ai.retrieval.model.RetrievalResult;
 import lombok.RequiredArgsConstructor;
@@ -14,28 +16,25 @@ import org.springframework.stereotype.Service;
 public class ChatService {
 
     private final ChatClient chatClient;
-    private final RetrievalService retrievalService;
+
+    private final PromptOrchestrator promptOrchestrator;
 
     public ChatResponse chat(ChatRequest request) {
         String userMessage = request.getMessage();
 
-        RetrievalResult retrievalResult = retrievalService.retrieve(userMessage);
-        String context = buildContext(retrievalResult);
+        ChatPrompt chatPrompt = promptOrchestrator.build(userMessage);
+
+        String llmInput = chatPrompt.getGroundingRule()
+                + "\n\n"
+                + chatPrompt.getContext().getContextText()
+                + "\n\nUser Question:\n"
+                + userMessage;
 
         String aiResponse = chatClient.prompt()
-                .system(context)
-                .user(request.getMessage())
+                .system(chatPrompt.getSystemInstructions().getInstructions())
+                .user(llmInput)
                 .call().content();
 
         return new ChatResponse(aiResponse);
-    }
-
-    private String buildContext(RetrievalResult retrievalResult) {
-        StringBuilder contextBuilder = new StringBuilder();
-        for (Chunk chunk : retrievalResult.getChunks()) {
-            contextBuilder.append(chunk.getContent()).append("\n\n");
-        }
-
-        return contextBuilder.toString();
     }
 }
