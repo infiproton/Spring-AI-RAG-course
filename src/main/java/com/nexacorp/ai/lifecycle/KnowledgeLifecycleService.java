@@ -8,10 +8,15 @@ public class KnowledgeLifecycleService {
 
     public void ingest(KnowledgeRequest request) {
 
+        String identity = KnowledgeIdentity.from(request);
+
         // TODO: to be implemented
     }
 
     public void delete(KnowledgeRequest request) {
+
+        String identity = KnowledgeIdentity.from(request);
+
         // TODO: to be implemented
 
     }
