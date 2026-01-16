@@ -22,6 +22,16 @@ public class KnowledgeLifecycleServiceTest {
 
 
     @Test
+    void testDeleteKnowledge() throws Exception {
+        KnowledgeRequest request = KnowledgeRequest.builder()
+                .sourceType(SourceType.PDF)
+                .name("HR_Leave_Policy.pdf")
+                .build();
+        knowledgeLifecycleService.delete(request);
+    }
+
+
+    @Test
     void testIngestAll() throws Exception {
         knowledgeLifecycleService.ingestAll();
     }
