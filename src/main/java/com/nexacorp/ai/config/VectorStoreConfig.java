@@ -16,6 +16,9 @@ class VectorStoreConfig {
     @Value("${spring.data.redis.port}")
     private Integer redisPort;
 
+    @Value("${spring.data.redis.ssl.enabled:false}")
+    private boolean redisSslEnabled;
+
     @Bean(name = "customVectorStore")
     public VectorStore vectorStore(JedisPooled jedisPooled, EmbeddingModel embeddingModel) {
 
@@ -50,7 +53,7 @@ class VectorStoreConfig {
 
     @Bean
     public JedisPooled jedisPooled() {
-        return new JedisPooled(redisHost, redisPort);
+        return new JedisPooled(redisHost, redisPort, redisSslEnabled);
     }
 
 }
