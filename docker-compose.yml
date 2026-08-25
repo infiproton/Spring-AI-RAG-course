@@ -10,12 +10,22 @@ services:
         - "5432:5432"
     volumes:
         - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexa -d nexacorp_knowledge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   redis:
     image: redis/redis-stack:latest
     ports:
         - "6379:6379"
         - "8001:8001"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   app:
     build:
@@ -32,8 +42,17 @@ services:
         REDIS_HOST: redis
         REDIS_PORT: 6379
     depends_on:
-        - postgres
-        - redis
+        postgres:
+            condition: service_healthy
+        redis:
+            condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
 volumes:
   postgres-data:
